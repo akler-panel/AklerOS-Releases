@@ -1,4 +1,4 @@
-# AklerOS 0.15.2
+# AklerOS 0.15.3
 
 Wydanie testowe dla Ubuntu Server 26.04 x86_64. Repozytorium dystrybucyjne zawiera instrukcję i [podpisane wydania](https://github.com/akler-panel/AklerOS-Releases/releases). Instalator nadaje właścicielowi panelu szerokie uprawnienia. Zacznij od czystej maszyny testowej.
 
@@ -9,7 +9,7 @@ Paczka do pierwszej instalacji na Linux x86_64. System odniesienia to Ubuntu Ser
 
 Potrzebujesz curl, OpenSSL i certyfikatów CA. Konto GitHub jest zbędne. Wykonaj jako zwykły użytkownik z sudo.
 
-    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.2/get.sh -o get.sh && echo "1b90b256f844e8d63dffde1c8f9a4d5951bdd65a971efe82e021326de4984825  get.sh" | sha256sum -c - && bash get.sh install v0.15.2)
+    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.3/get.sh -o get.sh && echo "622ed170b8fb1447db3ce27ed4669a0188f2d05cbc447c5944e8a1534674ed7c  get.sh" | sha256sum -c - && bash get.sh install v0.15.3)
 
 Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` pobiera i sprawdza paczkę bez instalacji. Do zmiany wersji instalacji z paczki użyj `bash ~/server-panel/get.sh --update`. Kopia poprzedniego programu nie jest kopią danych aplikacji.
 
@@ -17,9 +17,9 @@ Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` po
 
 Skopiuj archiwum i plik .sha256 do pustego katalogu. Pobierz sumę z zaufanego źródła. Sama suma obok pliku wykrywa uszkodzenia, ale nie potwierdza autora. W tym katalogu wykonaj
 
-    sha256sum -c akleros-0.15.2-linux-amd64.tar.gz.sha256 &&
-    tar -xzf akleros-0.15.2-linux-amd64.tar.gz &&
-    cd akleros-0.15.2-linux-amd64 &&
+    sha256sum -c akleros-0.15.3-linux-amd64.tar.gz.sha256 &&
+    tar -xzf akleros-0.15.3-linux-amd64.tar.gz &&
+    cd akleros-0.15.3-linux-amd64 &&
     bash setup.sh --check
 
 Po udanej kontroli uruchom z tego samego katalogu
@@ -78,3 +78,10 @@ Restart panelu kończy sesje. Przed udostępnieniem dzienników usuń dane prywa
 ## Odzyskanie dostępu do panelu
 
 Po skonfigurowaniu konta zaloguj się przez SSH jako użytkownik instalacji i uruchom `bash ~/server-panel/konto.sh` bez sudo. Możesz zmienić sam login, samo hasło albo oba. Restart zakończy sesje w panelu.
+
+## Zmiany w 0.15.3
+
+- W Plikach widać również zamontowane dyski spoza magazynów aplikacji. System i AppData otwierają się w trybie administratora po potwierdzeniu hasła na 30 minut. Panel respektuje montowanie tylko do odczytu.
+- Docker grupuje kontenery według projektu Compose. Rozwiń kafelek, aby przejrzeć poszczególne usługi, ich obciążenie i logi.
+- W Sieci i Przekierowaniach widać trasy pobrane z API Cloudflare. Trasy utworzone poza panelem edytujesz w Cloudflare. Porty wyłączonych kontenerów mają oznaczenie „nieaktywny”.
+- Ustawienia aplikacji otwierają osobny widok. AIHub korzysta z własnej strony ustawień.
