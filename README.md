@@ -1,15 +1,15 @@
-# AklerOS 0.15.1
+# AklerOS 0.15.2
 
 Wydanie testowe dla Ubuntu Server 26.04 x86_64. Repozytorium dystrybucyjne zawiera instrukcję i [podpisane wydania](https://github.com/akler-panel/AklerOS-Releases/releases). Instalator nadaje właścicielowi panelu szerokie uprawnienia. Zacznij od czystej maszyny testowej.
 
 
-Paczka do pierwszej instalacji na Linux x86_64. System odniesienia to Ubuntu Server 26.04 z systemd, APT, Pythonem 3, iproute2 i dostępem do repozytoriów. Potrzebny jest FFmpeg z protokołem fd. Zaloguj się przez SSH na własne konto z sudo. Zarezerwuj stały prywatny adres IPv4 w routerze. Sprawdź wolne porty TCP 8443, 8444, 8445 i 8450.
+Paczka do pierwszej instalacji na Linux x86_64. System odniesienia to Ubuntu Server 26.04 z systemd, APT, Pythonem 3, iproute2 i dostępem do repozytoriów. Potrzebny jest FFmpeg z protokołem fd. Zaloguj się przez SSH na własne konto z sudo. Zarezerwuj stały prywatny adres IPv4 w routerze. Sprawdź wolne porty TCP 8443, 8444, 8445, 8450 i 8054.
 
 ## Instalacja z GitHub Releases
 
 Potrzebujesz curl, OpenSSL i certyfikatów CA. Konto GitHub jest zbędne. Wykonaj jako zwykły użytkownik z sudo.
 
-    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.1/get.sh -o get.sh && echo "1b90b256f844e8d63dffde1c8f9a4d5951bdd65a971efe82e021326de4984825  get.sh" | sha256sum -c - && bash get.sh install v0.15.1)
+    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.2/get.sh -o get.sh && echo "1b90b256f844e8d63dffde1c8f9a4d5951bdd65a971efe82e021326de4984825  get.sh" | sha256sum -c - && bash get.sh install v0.15.2)
 
 Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` pobiera i sprawdza paczkę bez instalacji. Do zmiany wersji instalacji z paczki użyj `bash ~/server-panel/get.sh --update`. Kopia poprzedniego programu nie jest kopią danych aplikacji.
 
@@ -17,9 +17,9 @@ Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` po
 
 Skopiuj archiwum i plik .sha256 do pustego katalogu. Pobierz sumę z zaufanego źródła. Sama suma obok pliku wykrywa uszkodzenia, ale nie potwierdza autora. W tym katalogu wykonaj
 
-    sha256sum -c akleros-0.15.1-linux-amd64.tar.gz.sha256 &&
-    tar -xzf akleros-0.15.1-linux-amd64.tar.gz &&
-    cd akleros-0.15.1-linux-amd64 &&
+    sha256sum -c akleros-0.15.2-linux-amd64.tar.gz.sha256 &&
+    tar -xzf akleros-0.15.2-linux-amd64.tar.gz &&
+    cd akleros-0.15.2-linux-amd64 &&
     bash setup.sh --check
 
 Po udanej kontroli uruchom z tego samego katalogu
@@ -47,9 +47,19 @@ Wpisz numery po spacji lub naciśnij Enter, żeby pominąć dodatkowe dyski. Pie
 
 ## Sklep
 
-AklerGames i AklerDrive są wbudowane i czekają na włączenie w sklepie po nowej instalacji. Odinstalowanie wyłącza dostęp, zachowuje dane i nie zatrzymuje gier. Ponowna instalacja przywraca również udostępnienia. AklerVM wymaga /dev/kvm i pobiera zależności z APT. Do Windows potrzebujesz własnego ISO. Odinstalowanie usuwa usługę VM i zachowuje maszyny. AIHub Lite to czat dla administratora. Wymaga działającego na tym serwerze [Ollama](https://docs.ollama.com/api/chat) z własnym modelem. Rozmowa pozostaje w otwartej karcie. Wersja Lite nie obejmuje klientów mobilnych i desktopowych, synchronizacji ani modułu zdalnego. Paczka nie zawiera kont, baz danych, serwerów gier, zewnętrznych aplikacji ani tunelu. Bazę MariaDB i środowisko Java skonfiguruj zgodnie z wymaganiami gry.
+AklerGames i AklerDrive są wbudowane i czekają na włączenie w sklepie po nowej instalacji. Odinstalowanie wyłącza dostęp, zachowuje dane i nie zatrzymuje gier. Ponowna instalacja przywraca również udostępnienia. AklerVM wymaga /dev/kvm i pobiera zależności z APT. Do Windows potrzebujesz własnego ISO. Odinstalowanie usuwa usługę VM i zachowuje maszyny. Paczka nie zawiera kont, baz danych, serwerów gier, zewnętrznych aplikacji ani tunelu. Bazę MariaDB i środowisko Java skonfiguruj zgodnie z wymaganiami gry.
 
 Sklep działa bez domeny wydawcy. Moduły dostarcza wydanie AklerOS. Paczka nie zawiera historii Git. Sklep pobiera podpisane interfejsy aplikacji i w razie problemu używa dołączonej wersji. Nowsze interfejsy można zainstalować w Ustawieniach. Usługi aktualizują się wraz z panelem. Panel sprawdza wydania po zalogowaniu i co sześć godzin.
+
+## AIHub
+
+Wybierz AIHub w Sklepie. Na Ubuntu Server 26.04 wymagany jest systemowy Python 3.14. Aplikacja pobiera zależności APT i Codex CLI z rejestru npm. Instalacja może potrwać kilka minut. Instalator sprawdza pakiet AIHub względem podpisanego wydania panelu, a Codex CLI względem przypiętej sumy SHA-512.
+
+1. Otwórz AIHub z Aplikacji na porcie 8054. Pierwszy login to `owner`. Odczytaj hasło prywatnie przez SSH poleceniem `sudo cat /var/lib/akler-aihub/first-login`.
+2. Zmień hasło w AIHub. Plik startowy zostanie usunięty. Dodaj własne źródło modeli lub zaloguj się do Codexa. Dostęp do usług i koszty zależą od Twojego konta.
+3. Dane i klucz szyfrowania znajdują się w /var/lib/akler-aihub. Do kopii zatrzymaj usługę akler-aihub.service i zachowaj cały katalog wraz z uprawnieniami. Odinstalowanie zatrzymuje usługę i zachowuje dane.
+
+Wydanie obejmuje aplikację serwerową i interfejs WWW. Tryb Codex obsługuje czat. Aplikacja działa bez dostępu administracyjnego do hosta. Instalatory klientów desktopowych, Android i Wear OS są osobnymi projektami. AIHub aktualizuje się wraz z AklerOS. Po aktualizacji z AIHub Lite wybierz instalację AIHub w Sklepie.
 
 ## Przed pozostawieniem serwera bez dostępu lokalnego
 
