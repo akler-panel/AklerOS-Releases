@@ -1,4 +1,4 @@
-# AklerOS 0.15.3
+# AklerOS 0.15.4
 
 Wydanie testowe dla Ubuntu Server 26.04 x86_64. Repozytorium dystrybucyjne zawiera instrukcję i [podpisane wydania](https://github.com/akler-panel/AklerOS-Releases/releases). Instalator nadaje właścicielowi panelu szerokie uprawnienia. Zacznij od czystej maszyny testowej.
 
@@ -9,7 +9,7 @@ Paczka do pierwszej instalacji na Linux x86_64. System odniesienia to Ubuntu Ser
 
 Potrzebujesz curl, OpenSSL i certyfikatów CA. Konto GitHub jest zbędne. Wykonaj jako zwykły użytkownik z sudo.
 
-    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.3/get.sh -o get.sh && echo "622ed170b8fb1447db3ce27ed4669a0188f2d05cbc447c5944e8a1534674ed7c  get.sh" | sha256sum -c - && bash get.sh install v0.15.3)
+    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.4/get.sh -o get.sh && echo "622ed170b8fb1447db3ce27ed4669a0188f2d05cbc447c5944e8a1534674ed7c  get.sh" | sha256sum -c - && bash get.sh install v0.15.4)
 
 Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` pobiera i sprawdza paczkę bez instalacji. Do zmiany wersji instalacji z paczki użyj `bash ~/server-panel/get.sh --update`. Kopia poprzedniego programu nie jest kopią danych aplikacji.
 
@@ -17,9 +17,9 @@ Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` po
 
 Skopiuj archiwum i plik .sha256 do pustego katalogu. Pobierz sumę z zaufanego źródła. Sama suma obok pliku wykrywa uszkodzenia, ale nie potwierdza autora. W tym katalogu wykonaj
 
-    sha256sum -c akleros-0.15.3-linux-amd64.tar.gz.sha256 &&
-    tar -xzf akleros-0.15.3-linux-amd64.tar.gz &&
-    cd akleros-0.15.3-linux-amd64 &&
+    sha256sum -c akleros-0.15.4-linux-amd64.tar.gz.sha256 &&
+    tar -xzf akleros-0.15.4-linux-amd64.tar.gz &&
+    cd akleros-0.15.4-linux-amd64 &&
     bash setup.sh --check
 
 Po udanej kontroli uruchom z tego samego katalogu
@@ -85,3 +85,8 @@ Po skonfigurowaniu konta zaloguj się przez SSH jako użytkownik instalacji i ur
 - Docker grupuje kontenery według projektu Compose. Rozwiń kafelek, aby przejrzeć poszczególne usługi, ich obciążenie i logi.
 - W Sieci i Przekierowaniach widać trasy pobrane z API Cloudflare. Trasy utworzone poza panelem edytujesz w Cloudflare. Porty wyłączonych kontenerów mają oznaczenie „nieaktywny”.
 - Ustawienia aplikacji otwierają osobny widok. AIHub korzysta z własnej strony ustawień.
+
+## Zmiany w 0.15.4
+
+- Docker automatycznie rozpoznaje projekty Compose i oferuje wspólny start, zatrzymanie oraz restart aktywnych usług. Grupa z działającymi usługami jest zielona. Operacje obejmują istniejące kontenery usług projektu, pomijają jednorazowe zadania Compose.
+- Instalator sprawdza połączenie z usługami plików i Dockera. W Plikach widać też informację o wykrytych niezamontowanych woluminach. Instalator nie montuje ani nie formatuje ich samodzielnie.
