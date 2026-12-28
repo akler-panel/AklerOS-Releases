@@ -1,4 +1,4 @@
-# AklerOS 0.15.7
+# AklerOS 0.15.8
 
 Paczka do pierwszej instalacji na Linux x86_64. System odniesienia to Ubuntu Server 26.04 z systemd, APT, Pythonem 3, iproute2 i dostępem do repozytoriów. Potrzebny jest FFmpeg z protokołem fd. Zaloguj się przez SSH na własne konto z sudo. Zarezerwuj stały prywatny adres IPv4 w routerze. Sprawdź wolne porty TCP 8443, 8444, 8445, 8450 i 8054.
 
@@ -8,7 +8,7 @@ Do pełnej obsługi serwera instalator wymaga sudo. Usługi zarządzające plika
 
 Potrzebujesz curl, OpenSSL i certyfikatów CA. Konto GitHub jest zbędne. Wykonaj jako zwykły użytkownik z sudo.
 
-    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.7/get.sh -o get.sh && echo "a3f53a0ae9b9e63594a66abdfe2889d41518bcda781632703aa2914f4139d8be  get.sh" | sha256sum -c - && bash get.sh install v0.15.7)
+    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.8/get.sh -o get.sh && echo "ccb606aac38c93375c9fc517284bd229e2ceae5368be6e8053297c27d3b90620  get.sh" | sha256sum -c - && bash get.sh install v0.15.8)
 
 Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` pobiera i sprawdza paczkę bez instalacji. Do zmiany wersji instalacji z paczki użyj `bash ~/server-panel/get.sh --update`. Kopia poprzedniego programu nie jest kopią danych aplikacji.
 
@@ -16,9 +16,9 @@ Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` po
 
 Skopiuj archiwum i plik .sha256 do pustego katalogu. Pobierz sumę z zaufanego źródła. Sama suma obok pliku wykrywa uszkodzenia, ale nie potwierdza autora. W tym katalogu wykonaj
 
-    sha256sum -c akleros-0.15.7-linux-amd64.tar.gz.sha256 &&
-    tar -xzf akleros-0.15.7-linux-amd64.tar.gz &&
-    cd akleros-0.15.7-linux-amd64 &&
+    sha256sum -c akleros-0.15.8-linux-amd64.tar.gz.sha256 &&
+    tar -xzf akleros-0.15.8-linux-amd64.tar.gz &&
+    cd akleros-0.15.8-linux-amd64 &&
     bash setup.sh --check
 
 Po udanej kontroli uruchom z tego samego katalogu
@@ -59,6 +59,14 @@ Wybierz AIHub w Sklepie. Na Ubuntu Server 26.04 wymagany jest systemowy Python 3
 3. Dane i klucz szyfrowania znajdują się w /var/lib/akler-aihub. Do kopii zatrzymaj usługę akler-aihub.service i zachowaj cały katalog wraz z uprawnieniami. Odinstalowanie zatrzymuje usługę i zachowuje dane.
 
 Wydanie obejmuje aplikację serwerową i interfejs WWW. Tryb Codex obsługuje czat. Usługa WWW działa na oddzielnym koncie. Zatwierdzane zadania administracyjne obsługuje odrębna usługa z uprawnieniami root. W wersji publicznej zakres operacji zależy od konfiguracji i dostępnych narzędzi. Instalatory klientów desktopowych, Android i Wear OS są osobnymi projektami. AIHub aktualizuje się wraz z AklerOS. Po aktualizacji z AIHub Lite wybierz instalację AIHub w Sklepie.
+
+## Dwa serwery z AIHub
+
+1. Na obu komputerach zainstaluj AklerOS i AIHub ze sklepu. Dyski i konta możesz wybrać osobno na każdym serwerze.
+2. Na pierwszym serwerze pozostaw „Panel główny”. W ustawieniach AIHub otwórz „Dodaj domenę” lub użyj już skonfigurowanego adresu HTTPS. Sprawdź dostęp z drugiej lokalizacji. Certyfikat musi być zaufany, a pośrednik musi przepuszczać żądania aplikacji do /api/node-poll.
+3. Na pierwszym serwerze w AIHub wybierz Ustawienia → Urządzenia. Nazwij drugi serwer i wygeneruj jednorazowy kod. Na drugim w AklerOS wybierz Aplikacje → AIHub → Ustawienia → Moduł, podaj adres głównego AIHub i kod w ciągu 10 minut. Zatwierdź hasłem drugiego AklerOS.
+4. Sprawdź status połączenia. Moduł sam nawiązuje połączenie wychodzące. Nie wymaga wystawienia własnego portu, dodatkowej domeny ani stałego IP. Jeśli chcesz też używać jego interfejsu lokalnego, wybierz „Panel i moduł”, zachowaj adres i zostaw puste pole kodu.
+5. Oddzielnie zarządzane instalacje AIHub mogą użyć znacznika /etc/akler-aihub/external, aby aktualizacja AklerOS pozostawiła ich usługi i kod bez zmian. W takim przypadku aktualizacje AIHub są obowiązkiem administratora.
 
 ## Przed pozostawieniem serwera bez dostępu lokalnego
 
@@ -106,3 +114,10 @@ Poprawiono kompletność paczki instalacyjnej dla GMod oraz dodano sprawdzanie s
 - W plikach użyj menu lub zaznacz jeden element i wybierz „Udostępnij w AklerDisk”. Obsługiwane są Dane SSD, foldery aplikacji i gier oraz wybrany wolumin.
 - W AklerVM poprawiono wybór dodatkowego dysku. Aby dodać zamontowany dysk po instalacji, uruchom `bash ~/server-panel/volume.sh --configure`.
 - W ustawieniach są dostępne aktualizacje panelu i aplikacji. AIHub rozdziela wybór serwera od historii rozmów na komputerach.
+
+## Zmiany w 0.15.8
+
+- AklerVM wysyła żądanie zamknięcia systemu. Po 45 sekundach wymusza zatrzymanie, jeśli nadal działa ta sama sesja. Wymuszenie może spowodować utratę niezapisanych danych.
+- AklerGames odróżnia gry ikonami. Aby zobaczyć serwery na danym hoście, utwórz administratora w Aplikacje → AklerGames → Ustawienia na tym hoście i zaloguj się w AklerGames.
+- Pulpit pokazuje bieżące instalacje, aktualizacje i transfery. Pasek bez procentów oznacza, że rozmiar pobierania lub czas trwania pozostają nieznane.
+- Ustawienia pokazują wykryte domeny aplikacji oraz stan połączeń AIHub.
