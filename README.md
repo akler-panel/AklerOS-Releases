@@ -1,4 +1,4 @@
-# AklerOS 0.15.8
+# AklerOS 0.15.9
 
 Paczka do pierwszej instalacji na Linux x86_64. System odniesienia to Ubuntu Server 26.04 z systemd, APT, Pythonem 3, iproute2 i dostępem do repozytoriów. Potrzebny jest FFmpeg z protokołem fd. Zaloguj się przez SSH na własne konto z sudo. Zarezerwuj stały prywatny adres IPv4 w routerze. Sprawdź wolne porty TCP 8443, 8444, 8445, 8450 i 8054.
 
@@ -8,7 +8,7 @@ Do pełnej obsługi serwera instalator wymaga sudo. Usługi zarządzające plika
 
 Potrzebujesz curl, OpenSSL i certyfikatów CA. Konto GitHub jest zbędne. Wykonaj jako zwykły użytkownik z sudo.
 
-    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.8/get.sh -o get.sh && echo "ccb606aac38c93375c9fc517284bd229e2ceae5368be6e8053297c27d3b90620  get.sh" | sha256sum -c - && bash get.sh install v0.15.8)
+    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.9/get.sh -o get.sh && echo "ccb606aac38c93375c9fc517284bd229e2ceae5368be6e8053297c27d3b90620  get.sh" | sha256sum -c - && bash get.sh install v0.15.9)
 
 Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` pobiera i sprawdza paczkę bez instalacji. Do zmiany wersji instalacji z paczki użyj `bash ~/server-panel/get.sh --update`. Kopia poprzedniego programu nie jest kopią danych aplikacji.
 
@@ -16,9 +16,9 @@ Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` po
 
 Skopiuj archiwum i plik .sha256 do pustego katalogu. Pobierz sumę z zaufanego źródła. Sama suma obok pliku wykrywa uszkodzenia, ale nie potwierdza autora. W tym katalogu wykonaj
 
-    sha256sum -c akleros-0.15.8-linux-amd64.tar.gz.sha256 &&
-    tar -xzf akleros-0.15.8-linux-amd64.tar.gz &&
-    cd akleros-0.15.8-linux-amd64 &&
+    sha256sum -c akleros-0.15.9-linux-amd64.tar.gz.sha256 &&
+    tar -xzf akleros-0.15.9-linux-amd64.tar.gz &&
+    cd akleros-0.15.9-linux-amd64 &&
     bash setup.sh --check
 
 Po udanej kontroli uruchom z tego samego katalogu
@@ -59,6 +59,16 @@ Wybierz AIHub w Sklepie. Na Ubuntu Server 26.04 wymagany jest systemowy Python 3
 3. Dane i klucz szyfrowania znajdują się w /var/lib/akler-aihub. Do kopii zatrzymaj usługę akler-aihub.service i zachowaj cały katalog wraz z uprawnieniami. Odinstalowanie zatrzymuje usługę i zachowuje dane.
 
 Wydanie obejmuje aplikację serwerową i interfejs WWW. Tryb Codex obsługuje czat. Usługa WWW działa na oddzielnym koncie. Zatwierdzane zadania administracyjne obsługuje odrębna usługa z uprawnieniami root. W wersji publicznej zakres operacji zależy od konfiguracji i dostępnych narzędzi. Instalatory klientów desktopowych, Android i Wear OS są osobnymi projektami. AIHub aktualizuje się wraz z AklerOS. Po aktualizacji z AIHub Lite wybierz instalację AIHub w Sklepie.
+
+## Opcjonalny pełny dostęp AIHub do serwera
+
+Domyślnie AIHub używa ograniczonego zestawu narzędzi. Aktualizacja zachowuje tę zasadę. Pełny dostęp pozwala modelowi wykonywać dowolne polecenia jako root. Jedna zgoda obejmuje wiele poleceń przez maksymalnie 15 minut. AI może odczytać sekrety, usunąć dane i wprowadzić zmiany, które przetrwają wygaśnięcie zgody. Sprawdź historię rozmowy, załączniki i źródło modelu. Zatrzymanie pracy nie cofa zmian.
+
+1. Zainstaluj AIHub ze sklepu lub zaktualizuj AklerOS. Zaloguj się jako właściciel. W AIHub wybierz Ustawienia → Bezpieczeństwo i ustaw osobne hasło administracyjne.
+2. Poczekaj na koniec aktywnych zadań. Na serwerze głównym w terminalu wykonaj `sudo akler-ai-admin enable`. Przeczytaj ostrzeżenie i potwierdź własnym hasłem administracyjnym AIHub. Polecenie restartuje AIHub.
+3. Odśwież AIHub. W prywatnej rozmowie z własnym źródłem Codex wybierz tryb administracyjny. Przed wysłaniem sprawdź nazwę serwera i zakres zgody. Hasło wpisuj tylko w formularzu. Zwykłe rozmowy i inni użytkownicy nie dostają powłoki.
+4. Dla drugiego serwera wykonaj parowanie opisane poniżej i zaznacz zgodę na zadania administracyjne w ustawieniach modułu. Na serwerze głównym odczytaj klucz publiczny przez `sudo akler-ai-admin key`. Na module uruchom `sudo akler-ai-admin trust`, sprawdź wyświetlony adres i wklej klucz uzyskany bezpośrednio od administratora panelu. Ten krok upoważnia właściciela panelu do zatwierdzania poleceń root na module. Nie trzeba otwierać portu na module.
+5. Stan sprawdzisz przez `sudo akler-ai-admin status`. Na module `sudo akler-ai-admin untrust` cofa zaufanie. Na każdym serwerze `sudo akler-ai-admin disable` usuwa lokalną konfigurację pełnego dostępu i klucze zadań. Po zmianie klucza lub ponownym parowaniu powtórz krok 4. Zmiany restartują AIHub. Nie usuwają rozmów.
 
 ## Dwa serwery z AIHub
 
@@ -114,6 +124,11 @@ Poprawiono kompletność paczki instalacyjnej dla GMod oraz dodano sprawdzanie s
 - W plikach użyj menu lub zaznacz jeden element i wybierz „Udostępnij w AklerDisk”. Obsługiwane są Dane SSD, foldery aplikacji i gier oraz wybrany wolumin.
 - W AklerVM poprawiono wybór dodatkowego dysku. Aby dodać zamontowany dysk po instalacji, uruchom `bash ~/server-panel/volume.sh --configure`.
 - W ustawieniach są dostępne aktualizacje panelu i aplikacji. AIHub rozdziela wybór serwera od historii rozmów na komputerach.
+
+## Zmiany w 0.15.9
+
+- AIHub pozwala właścicielowi włączyć zadania root na serwerze głównym i zaufanych modułach.
+- Potwierdzanie zadania nie zawiera już pola wersji GitHub.
 
 ## Zmiany w 0.15.8
 
