@@ -1,4 +1,4 @@
-# AklerOS 0.15.10
+# AklerOS 0.15.11
 
 Paczka do pierwszej instalacji na Linux x86_64. System odniesienia to Ubuntu Server 26.04 z systemd, APT, Pythonem 3, iproute2 i dostępem do repozytoriów. Potrzebny jest FFmpeg z protokołem fd. Zaloguj się przez SSH na własne konto z sudo. Na potrzeby automatycznej instalacji karta LAN powinna mieć jeden prywatny adres IPv4. Przy każdym starcie panel sprawdza adres tej samej karty. Po zmianie adresu odnawia lokalny certyfikat, więc ponownie sprawdź jego odcisk. Gdy podasz własny adres i podsieć, instalator pozostawi je stałe. Wymagane są porty TCP 8443 na adresie LAN i 8450 na 127.0.0.1. Jeśli domyślny port aplikacji jest zajęty, wybierz inny w jej ustawieniach.
 
@@ -8,7 +8,7 @@ Do pełnej obsługi serwera instalator wymaga sudo. Usługi zarządzające plika
 
 Potrzebujesz curl, OpenSSL i certyfikatów CA. Konto GitHub jest zbędne. Wykonaj jako zwykły użytkownik z sudo.
 
-    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.10/get.sh -o get.sh && echo "9ad9a66c32784612c7c6543ee53d58136b7a674f112a8693af1d1d010c56a163  get.sh" | sha256sum -c - && bash get.sh install v0.15.10)
+    (d=$(mktemp -d) && cd "$d" && curl -fsSL https://github.com/akler-panel/AklerOS-Releases/releases/download/v0.15.11/get.sh -o get.sh && echo "9ad9a66c32784612c7c6543ee53d58136b7a674f112a8693af1d1d010c56a163  get.sh" | sha256sum -c - && bash get.sh install v0.15.11)
 
 Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` pobiera i sprawdza paczkę bez instalacji. Do zmiany wersji instalacji z paczki użyj `bash ~/server-panel/get.sh --update`. Kopia poprzedniego programu nie jest kopią danych aplikacji.
 
@@ -16,9 +16,9 @@ Skrypt weryfikuje podpis przed rozpakowaniem. Polecenie `bash get.sh --check` po
 
 Skopiuj archiwum i plik .sha256 do pustego katalogu. Pobierz sumę z zaufanego źródła. Sama suma obok pliku wykrywa uszkodzenia, ale nie potwierdza autora. W tym katalogu wykonaj
 
-    sha256sum -c akleros-0.15.10-linux-amd64.tar.gz.sha256 &&
-    tar -xzf akleros-0.15.10-linux-amd64.tar.gz &&
-    cd akleros-0.15.10-linux-amd64 &&
+    sha256sum -c akleros-0.15.11-linux-amd64.tar.gz.sha256 &&
+    tar -xzf akleros-0.15.11-linux-amd64.tar.gz &&
+    cd akleros-0.15.11-linux-amd64 &&
     bash setup.sh --check
 
 Po udanej kontroli uruchom z tego samego katalogu
@@ -136,6 +136,13 @@ Poprawiono kompletność paczki instalacyjnej dla GMod oraz dodano sprawdzanie s
 - W plikach użyj menu lub zaznacz jeden element i wybierz „Udostępnij w AklerDisk”. Obsługiwane są Dane SSD, foldery aplikacji i gier oraz wybrany wolumin.
 - W AklerVM poprawiono wybór dodatkowego dysku. Aby dodać zamontowany dysk po instalacji, uruchom `bash ~/server-panel/volume.sh --configure`.
 - W ustawieniach są dostępne aktualizacje panelu i aplikacji. AIHub rozdziela wybór serwera od historii rozmów na komputerach.
+
+## Zmiany w 0.15.11
+
+- AklerVM: osobny port, profile ustawień pulpitu, dźwięk VNC, opcjonalne wideo VP8, stałe logowanie i linki tymczasowe.
+- AklerDrive: zarządzanie publikacjami, uprawnieniami i limitami.
+- Pulpit: pobór mocy, automatyczne skróty, postęp operacji.
+- Pliki: wybór katalogu docelowego i dodatkowe formaty archiwów.
 
 ## Zmiany w 0.15.10
 
